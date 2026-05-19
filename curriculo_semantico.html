@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Yann Louzeiro Reis Santana</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --container-bg: #fff;
+            --border-color: #dbe3e8;
+            --soft-accent: #eef6fb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            line-height: 1.45;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 794px;
+            margin: 0 auto;
+            background-color: var(--container-bg);
+            padding: 28px 34px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 14px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 6px 0;
+            font-size: 2.05em;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin: 0 0 10px 0;
+            font-weight: 500;
+            font-size: 1.18em;
+        }
+
+        .contact-info {
+            font-size: 0.92em;
+            color: #555;
+        }
+
+        .contact-info p {
+            margin: 4px 0;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 10px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            font-size: 1.05em;
+            line-height: 1.2;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .experience-item {
+            margin-bottom: 14px;
+        }
+
+        .job-title {
+            font-weight: bold;
+            font-size: 1.02em;
+            color: #2c3e50;
+        }
+
+        .company-date {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .experience-item p {
+            margin: 4px 0 0 0;
+        }
+
+        strong {
+            color: #2c3e50;
+        }
+
+        .skill-category {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .formation-item {
+            padding: 10px 12px;
+            border-left: 4px solid var(--accent-color);
+            background-color: var(--soft-accent);
+            border-radius: 6px;
+        }
+
+        .formation-school {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .formation-date {
+            color: #566573;
+        }
+
+        .skills-list li,
+        .certifications-list li {
+            line-height: 1.4;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                font-size: 12px;
+                line-height: 1.35;
+            }
+
+            .container {
+                max-width: none;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            section,
+            .experience-item {
+                break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Yann Louzeiro Reis Santana</h1>
+        <h2>Desenvolvedor Full Stack Júnior</h2>
+        <div class="contact-info">
+            <p>Brasileiro, 21 anos, Solteiro | CEP 01520-000 (São Paulo – SP)</p>
+            <p>
+                (11) 93216-8967 | 
+                <a href="mailto:workyann@hotmail.com">workyann@hotmail.com</a> | 
+                <a href="https://linkedin.com/in/yann-santana-3b1529232" target="_blank">LinkedIn</a> | 
+                <a href="https://github.com/yannynz" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </header>
+
+    <section>
+        <h3>Objetivo</h3>
+        <p>Atuar como Desenvolvedor Full Stack Júnior, contribuindo com desenvolvimento de soluções, automação de processos e melhoria contínua, enquanto amplio minha atuação técnica em equipes de projeto.</p>
+    </section>
+
+    <section>
+        <h3>Formação Acadêmica</h3>
+        <div class="formation-item">
+            <strong>Bacharelado em Sistemas de Informação</strong> - <span class="formation-school">FIAP</span> <span class="formation-date">| Concluído em 2025</span>
+        </div>
+    </section>
+
+    <section>
+        <h3>Conhecimentos Técnicos</h3>
+        <ul class="skills-list">
+            <li><span class="skill-category">Linguagens & Frameworks:</span> JavaScript, TypeScript, Angular, Bootstrap, Node.js, Java, Spring Boot, Python, Dart, Flutter, Swift, C# e PL/SQL</li>
+            <li><span class="skill-category">Bancos de Dados:</span> PostgreSQL, MongoDB, MySQL</li>
+            <li><span class="skill-category">Infraestrutura & DevOps:</span> Docker, Nginx, RabbitMQ e Shell</li>
+            <li><span class="skill-category">Ferramentas & Sistemas:</span> Windows, Linux, Windows Server 2019, Postman, Insomnia, .NET e Microsoft Office</li>
+            <li><span class="skill-category">Projetos & Produção:</span> Automação de processos, auditoria de lotes, integração de dados, automação operacional no SISBB e apoio à operação</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Experiências Profissionais</h3>
+        
+        <div class="experience-item">
+            <div class="job-title">Desenvolvedor Júnior</div>
+            <span class="company-date">NFQ Advisory, Solutions, Outsourcing | 09/02/2026 - Atual</span>
+            <p>Atuação na sustentação do quadro de integração entre Banco do Brasil e Mapfre, com diagnóstico e tratamento de erros em SVLs e elaboração de queries operacionais em PL/SQL.</p>
+            <p>Desenvolvimento de automações em Python para auditoria de lotes, rastreamento de apólices, validação de tratativas e automação operacional no SISBB.</p>
+        </div>
+
+        <div class="experience-item">
+            <div class="job-title">Auxiliar de Produção</div>
+            <span class="company-date">Ferreira Laser Facas | 05/04/2021 - 06/02/2026 </span>
+            <p>Operação de máquinas de corte/dobra de aço e corte a laser, entregas e organização da produção.</p>
+            <p>Atuei também como <strong>desenvolvedor interno</strong> e <strong>primeira linha de suporte de TI</strong>, administrando a <strong>rede interna (Linux e Windows Server)</strong>, estações e <strong>impressoras</strong>, com troubleshooting inicial e escalonamento quando necessário.</p>
+            <p>Desenvolvi o <strong>Organizador de Produção</strong>, sistema que substituiu controles manuais, priorizou pedidos e se integrou ao <strong>FileWatcherApp</strong> para atualização de dados em tempo real, reduzindo atrasos operacionais.</p>
+        </div>
+
+        <div class="experience-item">
+            <div class="job-title">Técnico de TI Autônomo</div>
+            <span class="company-date">Desde 2019</span>
+            <p>Conserto e configuração de computadores e celulares para pessoas físicas e empresas, instalação e manutenção de redes, soluções de hardware e software.</p>
+        </div>
+    </section>
+
+    <section>
+        <h3>Soft Skills</h3>
+        <p>Aprendizado rápido | Comunicação e trabalho em equipe | Proatividade | Resiliência</p>
+    </section>
+
+    <section>
+        <h3>Idiomas</h3>
+        <p>Português (nativo) | Inglês (avançado, certificado CNA)</p>
+    </section>
+
+    <section>
+        <h3>Certificações</h3>
+        <ul class="certifications-list">
+            <li>Big Data & Analytics (FIAP)</li>
+            <li>Cybersecurity Hacker Skills (FIAP)</li>
+            <li>Java Advanced Frameworks (FIAP)</li>
+            <li>Java Development (FIAP)</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Informações Adicionais</h3>
+        <p>CNH A e B | Disponibilidade para viagens e novos desafios</p>
+        <p>Disponível para oportunidades como Desenvolvedor Full Stack Júnior, aliando formação acadêmica sólida a experiências práticas em TI, suporte e automação de processos.</p>
+    </section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Yann Louzeiro Reis Santana</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* Darker, more corporate blue/grey */
+            --accent-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--text-color);
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            font-size: 14px; /* Slightly smaller for 1-page fit */
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            padding: 30px 40px; /* Reduced padding */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .contact-info {
+            font-size: 0.9em;
+            color: #555;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        section {
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.1em;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 10px;
+            padding-bottom: 3px;
+        }
+
+        .experience-item {
+            margin-bottom: 15px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.05em;
+            color: #222;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .date {
+            font-style: italic;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 18px;
+            margin: 5px 0;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns for compactness */
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .skill-category {
+            font-weight: 600;
+            color: #444;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            a { text-decoration: none; color: #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Yann Louzeiro Reis Santana</h1>
+        <span class="subtitle">Software Engineer | .NET & Java Specialist</span>
+        <div class="contact-info">
+            <span>Sao Paulo, Brazil</span>
+            <span><a href="mailto:workyann@hotmail.com">workyann@hotmail.com</a></span>
+            <span><a href="https://linkedin.com/in/yann-santana-3b1529232" target="_blank">linkedin.com/in/yann-santana</a></span>
+            <span><a href="https://github.com/yannynz" target="_blank">github.com/yannynz</a></span>
+            <span>+55 (11) 93216-8967</span>
+        </div>
+    </header>
+
+    <section>
+        <h3>Professional Summary</h3>
+        <p style="text-align: justify; margin: 0;">
+            Results-oriented <strong>Full Stack Developer</strong> with 3+ years of experience building scalable web applications and automating business processes. Proven track record of <strong>improving operational efficiency by 40%</strong> through custom software solutions. Proficient in <strong>.NET (C#), Java (Spring Boot), and Angular</strong>, with hands-on experience in cloud environments and Linux administration. Seeking a remote role to apply technical expertise in backend-heavy full stack development within an international team.
+        </p>
+    </section>
+
+    <section>
+        <h3>Technical Skills</h3>
+        <div class="skills-grid">
+            <div><span class="skill-category">Backend:</span> C#, .NET Core, ASP.NET MVC, Java (Spring Boot), WebSockets.</div>
+            <div><span class="skill-category">Frontend:</span> Angular (TypeScript), JavaScript, HTML5/CSS3, Bootstrap.</div>
+            <div><span class="skill-category">Databases:</span> PostgreSQL, SQL Server, MongoDB, MinIO (S3).</div>
+            <div><span class="skill-category">DevOps & Cloud:</span> AWS (EC2, S3 notions), Docker, Nginx, Prometheus, Grafana.</div>
+            <div><span class="skill-category">Tools & Agile:</span> Git, Jira, Scrum, Agile Methodologies, Postman.</div>
+            <div><span class="skill-category">Specialized:</span> Smart Automation, DXF Parsing, Messaging (RabbitMQ).</div>
+        </div>
+    </section>
+
+    <section>
+        <h3>Work Experience</h3>
+        
+        <div class="experience-item">
+            <div class="job-header">
+                <div>
+                    <span class="job-title">Full Stack Developer</span> | <span class="company-name">Ferreira Laser Facas</span>
+                </div>
+                <span class="date">Apr 2021 – Present</span>
+            </div>
+            <ul>
+                <li><strong>Organizador Produção:</strong> Engineered a real-time production management system using <strong>Spring Boot, Angular, and PostgreSQL</strong>. Implemented <strong>WebSockets</strong> for instant updates and <strong>RabbitMQ</strong> for asynchronous processing, reducing order lead times by <strong>40%</strong>.</li>
+                <li><strong>Monitoring & DevOps:</strong> Orchestrated the entire stack with <strong>Docker Compose</strong> and established a robust monitoring pipeline using <strong>Prometheus and Grafana</strong> to track API latency, error rates, and JVM performance.</li>
+                <li><strong>Smart Automation:</strong> Developed <strong>FileWatcherApp</strong> (.NET), a high-performance background service featuring a <strong>custom scoring engine</strong> for automated DXF complexity analysis, saving <strong>20+ hours/month</strong> of manual audit.</li>
+                <li><strong>Infrastructure:</strong> Administrate hybrid Linux/Windows Server environments, ensuring 99.9% uptime for critical manufacturing services and internal databases.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h3>Education</h3>
+        <div class="job-header">
+            <div>
+                <span class="job-title">Bachelor of Information Systems</span> | <span class="company-name">FIAP</span>
+            </div>
+            <span class="date">Graduation: Dec 2025</span>
+        </div>
+        <ul>
+            <li>Focus: Advanced Java Frameworks, Big Data & Analytics, Cybersecurity.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Key Projects & Portfolio</h3>
+        <ul>
+            <li style="margin-bottom: 8px;"><strong>Credit Risk Analysis Platform:</strong> A microservices-based system for corporate credit scoring.
+                <ul>
+                    <li><strong>Architecture:</strong> Spring Boot 3 (Core API) + Python FastAPI (ML Service) + Angular (SSR).</li>
+                    <li><strong>Features:</strong> Automated ETL pipelines, XGBoost/RandomForest models for risk scoring, and Social Network Analysis (SNA) for detecting transaction clusters.</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 8px;"><strong>SentinelBTC (Algorithmic Trading Bot):</strong> A cryptocurrency trading bot with automated strategy execution.
+                <ul>
+                    <li><strong>Tech:</strong> Python, Docker, algorithmic trading strategies.</li>
+                    <li><strong>Impact:</strong> Automated 24/7 market monitoring and trade execution based on technical indicators.</li>
+                </ul>
+            </li>
+            <li><strong>Production Organizer System:</strong> (See Work Experience) - <em>Spring Boot, Angular, RabbitMQ.</em></li>
+        </ul>
+    </section>
+
+</div>
+
+</body>
+</html>
