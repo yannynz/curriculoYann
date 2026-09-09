@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT/ES i18n Implementation Preview</title>
+    <style>
+        :root {
+            --ink: #1f2933;
+            --muted: #52616b;
+            --line: #d9e2ec;
+            --paper: #ffffff;
+            --bg: #eef2f6;
+            --blue: #1f6feb;
+            --green: #16805d;
+            --amber: #9a6700;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 22px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.42;
+        }
+
+        .page {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 34px 38px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 24px rgba(31, 41, 51, 0.08);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 25px;
+            line-height: 1.1;
+            letter-spacing: 0;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .meta {
+            min-width: 178px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: right;
+        }
+
+        h2 {
+            margin: 18px 0 8px;
+            color: var(--ink);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            border-left: 4px solid var(--blue);
+            padding-left: 9px;
+        }
+
+        h3 {
+            margin: 0 0 7px;
+            font-size: 13px;
+        }
+
+        p {
+            margin: 0 0 8px;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        code,
+        pre {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        pre {
+            margin: 7px 0 0;
+            padding: 9px 10px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #f7f9fb;
+            font-size: 11px;
+            line-height: 1.35;
+            white-space: pre-wrap;
+        }
+
+        .principle {
+            margin: 14px 0;
+            padding: 12px 14px;
+            border-left: 5px solid var(--green);
+            background: #f3faf7;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .box {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 11px 12px;
+            break-inside: avoid;
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 9px;
+        }
+
+        .step {
+            min-height: 82px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fbfdff;
+        }
+
+        .step strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--blue);
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 0 5px 6px 0;
+            padding: 3px 7px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .note {
+            padding: 9px 11px;
+            border: 1px dashed var(--amber);
+            border-radius: 6px;
+            background: #fffaf0;
+        }
+
+        @page {
+            size: A4;
+            margin: 11mm;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff;
+                font-size: 12px;
+            }
+
+            .page {
+                max-width: none;
+                padding: 0;
+                border: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <header>
+        <div>
+            <h1>Portuguese / Spanish i18n Implementation Preview</h1>
+            <p class="subtitle">Competitive gaming marketplace | short preview of the implementation structure.</p>
+        </div>
+        <div class="meta">
+            Yann Louzeiro Reis Santana<br>
+            Full Stack Developer<br>
+            TypeScript | Angular | APIs | SEO basics
+        </div>
+    </header>
+
+    <section>
+        <h2>Goal</h2>
+        <p class="principle"><strong>Add a simple, scalable language system without rewriting the application.</strong> The implementation should move visible UI text into translation files, add a Portuguese/Spanish switcher, preserve layout quality, and leave a clean path for future languages.</p>
+        <div>
+            <span class="tag">Portuguese</span>
+            <span class="tag">Spanish</span>
+            <span class="tag">Translation files</span>
+            <span class="tag">Language switcher</span>
+            <span class="tag">hreflang</span>
+            <span class="tag">Future languages</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Implementation Flow</h2>
+        <div class="flow">
+            <div class="step">
+                <strong>1. Audit</strong>
+                Find hardcoded UI text in pages, components, forms, menus, modals, validation messages, and SEO metadata.
+            </div>
+            <div class="step">
+                <strong>2. Setup</strong>
+                Use the framework's standard i18n approach and create organized PT/ES translation files.
+            </div>
+            <div class="step">
+                <strong>3. Replace</strong>
+                Convert static strings to translation keys and keep keys grouped by feature.
+            </div>
+            <div class="step">
+                <strong>4. Verify</strong>
+                Check layout, mobile views, language persistence, routes, and basic SEO tags.
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Example Conversion</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Before: hardcoded text</h3>
+                <pre>&lt;h1&gt;Find your next coach&lt;/h1&gt;
+&lt;button&gt;Create account&lt;/button&gt;
+&lt;span&gt;Available now&lt;/span&gt;</pre>
+            </div>
+            <div class="box">
+                <h3>After: translation keys</h3>
+                <pre>&lt;h1&gt;{t("home.findCoach")}&lt;/h1&gt;
+&lt;button&gt;{t("auth.createAccount")}&lt;/button&gt;
+&lt;span&gt;{t("market.availableNow")}&lt;/span&gt;</pre>
+            </div>
+        </div>
+        <div class="grid" style="margin-top: 12px;">
+            <div class="box">
+                <h3>pt.json</h3>
+                <pre>{
+  "home.findCoach": "Encontre seu próximo coach",
+  "auth.createAccount": "Criar conta",
+  "market.availableNow": "Disponível agora"
+}</pre>
+            </div>
+            <div class="box">
+                <h3>es.json</h3>
+                <pre>{
+  "home.findCoach": "Encuentra tu próximo coach",
+  "auth.createAccount": "Crear cuenta",
+  "market.availableNow": "Disponible ahora"
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>What Gets Covered</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>UI and product text</h3>
+                <ul>
+                    <li>Navigation, buttons, labels, cards, empty states.</li>
+                    <li>Forms, validation messages, alerts, success/error text.</li>
+                    <li>Marketplace terms such as listings, coaches, games, orders, ratings, and availability.</li>
+                </ul>
+            </div>
+            <div class="box">
+                <h3>Language behavior</h3>
+                <ul>
+                    <li>Portuguese / Spanish toggle.</li>
+                    <li>Selected language persistence when appropriate.</li>
+                    <li>Consistent fallback behavior for missing translations.</li>
+                    <li>Structure ready for English or other languages later.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>SEO And Layout Checks</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>SEO basics</h3>
+                <ul>
+                    <li>Add <code>hreflang</code> tags for Portuguese and Spanish pages.</li>
+                    <li>Localize page titles and descriptions where the stack supports it.</li>
+                    <li>Keep canonical URLs clear to avoid duplicate-content confusion.</li>
+                </ul>
+            </div>
+            <div class="box">
+                <h3>Layout quality</h3>
+                <ul>
+                    <li>Check longer PT/ES text in buttons, cards, menus, tables, and mobile views.</li>
+                    <li>Fix overflow and spacing issues caused by translated copy.</li>
+                    <li>Keep gaming marketplace UI terms consistent across screens.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Estimate Inputs</h2>
+        <p class="note">The final estimate depends mostly on how much hardcoded text exists and which frontend framework is used. A small site may be closer to 20 hours; a larger or messy codebase can take significantly more because every visible string must be found, replaced, and checked in both languages.</p>
+    </section>
+
+    <section>
+        <h2>What I Would Deliver</h2>
+        <ul>
+            <li>Configured i18n system using the existing framework's normal tooling.</li>
+            <li>Portuguese and Spanish translation files organized by feature.</li>
+            <li>Language switcher integrated into the existing UI.</li>
+            <li>Hardcoded text converted across the agreed pages/components.</li>
+            <li>Basic <code>hreflang</code> support and localized metadata where applicable.</li>
+            <li>Short handoff note explaining how to add new languages later.</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
